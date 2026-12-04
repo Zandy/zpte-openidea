@@ -17,5 +17,5 @@ $END$"""
 name = "zpte-lsp"
 command = "zpte-lsp"
 args = []
-features = ["completion", "hover", "definition", "document-symbol", "folding-range", "semantic-tokens", "diagnostics"]
+features = ["completion", "hover", "signature-help", "definition", "document-symbol", "folding-range", "semantic-tokens", "document-link", "document-highlight", "code-action", "rename", "formatting", "inlay-hint", "references", "workspace-symbol", "diagnostics"]
 install-hint = "Install zpte-language-server and put bin/zpte-lsp on PATH (requires PHP 5.6+)."
