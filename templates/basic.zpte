@@ -1,0 +1,19 @@
+<!--{* ZPTE 模板 *}-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{$title|escape}</title>
+</head>
+<body>
+<!--{if $items}-->
+  <ul>
+  <!--{loop $items as $item}-->
+    <li>{$item|escape}</li>
+  <!--{/loop}-->
+  </ul>
+<!--{else}-->
+  <p>暂无数据</p>
+<!--{/if}-->
+</body>
+</html>

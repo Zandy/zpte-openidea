@@ -1,0 +1,21 @@
+id = "zpte"
+name = "ZPTE"
+extensions = ["zpte", "zpte.htm"]
+block-comment = ["<!--{*", "*}-->"]
+indent = { tab-size = 2, insert-spaces = true }
+ui-mode = "HTML"
+scratch-template = """<!--{if $items}-->
+<ul>
+<!--{loop $items as $item}-->
+  <li>{$item|escape}</li>
+<!--{/loop}-->
+</ul>
+<!--{/if}-->
+$END$"""
+
+[[language-servers]]
+name = "zpte-lsp"
+command = "zpte-lsp"
+args = []
+features = ["completion", "hover", "definition", "document-symbol", "folding-range", "semantic-tokens", "diagnostics"]
+install-hint = "Install zpte-language-server and put bin/zpte-lsp on PATH (requires PHP 5.6+)."
