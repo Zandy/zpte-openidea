@@ -49,6 +49,17 @@ OpenIDEA：**Settings › Plugins › ⚙ › Install Plugin from Package File�
 开发调试可直接 `openidea-plugin link`，在 **Settings › Plugins › Linked for development**
 里 Reload。
 
+## 验证
+
+已用官方 `openidea-plugin 0.1.57`（plugin API 1.20）校验：
+
+```text
+openidea-plugin check  → ok
+openidea-plugin pack   → zandy.zpte-0.1.0.oiplugin (3.4 KiB, unsigned)
+```
+
+数据型插件（`code: none`），不加载 WASM；能力仅 `process:zpte-lsp`。
+
 ## 说明与限制
 
 - OpenIDEA 的 tree-sitter 语法是内置白名单，插件不能直接注册新的 tree-sitter
