@@ -17,7 +17,7 @@ in the OpenIDEA official language definition format.
 | File recognition | `languages/zpte.toml` | `.zpte` / `.zpte.htm` (compound extension) |
 | Basic highlighting | `ui-mode = "HTML"` | Instant coloring of HTML tags/attributes/strings |
 | Directive/variable/keyword coloring | zpte-lsp `semanticTokens` | `directive / output / filter / string / keyword` overlays |
-| Diagnostics | zpte-lsp `publishDiagnostics` | Structural errors ZTE101–107, line numbers + suggestions |
+| Diagnostics | zpte-lsp `publishDiagnostics` | Structural errors ZPTE1xx (ZPTE100–ZPTE107 / ZPTE110), line numbers + suggestions |
 | Completion / hover / go-to-definition | zpte-lsp | Directives / filters / is tests / include paths |
 | Outline / folding | zpte-lsp | Block directive hierarchy and ranges |
 | New template | `templates/basic.zpte` | Base skeleton for new `.zpte` files |
@@ -94,7 +94,7 @@ A data-driven plugin (`code: none`) loads no WASM; the only capability is `proce
 | 文件识别 | `languages/zpte.toml` | `.zpte` / `.zpte.htm`（复合扩展名） |
 | 基础高亮 | `ui-mode = "HTML"` | HTML 标签/属性/字符串即时着色 |
 | 指令/变量/关键字着色 | zpte-lsp `semanticTokens` | `directive / output / filter / string / keyword` 叠加 |
-| 诊断 | zpte-lsp `publishDiagnostics` | 结构错误 ZTE101–107，行号 + 建议 |
+| 诊断 | zpte-lsp `publishDiagnostics` | 结构错误 ZPTE1xx（ZPTE100–ZPTE107 / ZPTE110），行号 + 建议 |
 | 补全 / 悬停 / 跳转 | zpte-lsp | 指令 / 过滤器 / is 类型 / include 路径 |
 | 大纲 / 折叠 | zpte-lsp | 块指令层级与区间 |
 | 新建模板 | `templates/basic.zpte` | 新建 `.zpte` 文件的基础骨架 |
