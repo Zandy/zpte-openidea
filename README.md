@@ -45,7 +45,8 @@ The server locates the engine `Template.php` in this order:
 
 1. `initializationOptions.zpte.enginePath` (explicit LSP initialization option);
 2. environment variable `ZPTE_ENGINE_PATH`;
-3. sibling layout `../php-template-engine/Template.php`.
+3. sibling layout `../php-template-engine/Template.php`;
+4. secondary fallback inside the server root: `php-template-engine/Template.php`.
 
 For this plugin, set `ZPTE_ENGINE_PATH` in the environment that launches OpenIDEA, or pass
 `initializationOptions.zpte.enginePath` from a client/launcher that supports initialization
@@ -146,7 +147,8 @@ server 按以下顺序定位引擎 `Template.php`：
 
 1. `initializationOptions.zpte.enginePath`（LSP 初始化选项显式指定）；
 2. 环境变量 `ZPTE_ENGINE_PATH`；
-3. 同级目录 `../php-template-engine/Template.php`。
+3. 同级目录 `../php-template-engine/Template.php`；
+4. server 根目录内的次级回退：`php-template-engine/Template.php`。
 
 本插件可在启动 OpenIDEA 的环境里设置 `ZPTE_ENGINE_PATH`，或在支持初始化选项的
 客户端/启动配置中传入 `initializationOptions.zpte.enginePath`：
