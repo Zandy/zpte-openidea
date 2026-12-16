@@ -1,11 +1,11 @@
 id = "zandy.zpte"
 name = "ZPTE"
-version = "0.1.0"
+version = "0.1.1"
 description = "ZPTE template language support: .zpte / .zpte.htm detection, HTML base highlighting, and zpte-language-server integration (diagnostics, completion, hover, definition, symbols, folding, formatting, code actions, semantic tokens)."
 authors = ["Zandy"]
 homepage = "https://zpte.dev"
 license = "MIT"
-change-notes = "0.1.0 — first release: language registration, HTML base highlighting, zpte-language-server wiring."
+change-notes = "0.1.1 — make process:zpte-lsp an optional capability, align description with formatting and code actions, and document engine discovery and current zpte-language-server features."
 categories = ["languages"]
 icon = "icon.svg"
 engines.openidea = "^1.2"
