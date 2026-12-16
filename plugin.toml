@@ -1,7 +1,7 @@
 id = "zandy.zpte"
 name = "ZPTE"
 version = "0.1.0"
-description = "ZPTE template language support: .zpte / .zpte.htm detection, HTML base highlighting, and zpte-language-server integration (diagnostics, completion, hover, definition, symbols, folding, semantic tokens)."
+description = "ZPTE template language support: .zpte / .zpte.htm detection, HTML base highlighting, and zpte-language-server integration (diagnostics, completion, hover, definition, symbols, folding, formatting, code actions, semantic tokens)."
 authors = ["Zandy"]
 homepage = "https://zpte.dev"
 license = "MIT"
@@ -10,10 +10,11 @@ categories = ["languages"]
 icon = "icon.svg"
 engines.openidea = "^1.2"
 
-# zpte-language-server is started from PATH; the language server is optional —
-# the language itself keeps working without it.
+# zpte-language-server is started from PATH; the language server is an optional
+# enhancement — the language itself keeps working without it, so the process
+# capability is declared optional and only granted when LSP features are wanted.
 [capabilities]
-required = ["process:zpte-lsp"]
+optional = ["process:zpte-lsp"]
 
 [[contributes.languages]]
 path = "languages/zpte.toml"

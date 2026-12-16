@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- 文档对齐当前 zpte-language-server 能力：补充 `formatting` / `codeAction`
+  说明，记录引擎 v1.22.0 基线及 `ZPTE_ENGINE_PATH` / `enginePath` 引擎定位配置。
+- `process:zpte-lsp` 能力声明改为 `optional`（可选增强）：不授予时仍保留
+  `.zpte` / `.zpte.htm` 识别、HTML 基础高亮与模板骨架，授予后启用 LSP 能力。
+
 ## 0.1.0
 
 - 首个版本：`.zpte` / `.zpte.htm` 文件识别、HTML 基础高亮、基础模板、
