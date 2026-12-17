@@ -22,7 +22,9 @@ in the OpenIDEA official language definition format.
 | Outline / folding | zpte-lsp | Block directive hierarchy and ranges |
 | Formatting | zpte-lsp `formatting` | Conservative block-structure indentation (directive lines only) |
 | Code actions | zpte-lsp `codeAction` | Quick fixes: append missing closing tag, remove extra closing tag, insert missing `=` after bare `with` |
-| New template | `templates/basic.zpte` | Base skeleton for new `.zpte` files |
+| New template | `templates/basic.zpte.htm` | Base skeleton for new `.zpte.htm` files |
+
+Template suffix recommendation: **`.zpte.htm`** is recommended for new templates (previewable directly as HTML in a browser, with a dedicated file type, and used by the default new-template skeleton); **`.zpte`** is also supported for pure IDE projects; plain `.htm` is kept for compatibility and is not taken over by this plugin.
 
 ## Installation
 
@@ -124,7 +126,9 @@ A data-driven plugin (`code: none`) loads no WASM; its only capability is the op
 | 大纲 / 折叠 | zpte-lsp | 块指令层级与区间 |
 | 格式化 | zpte-lsp `formatting` | 保守的块结构缩进（仅指令行） |
 | 代码操作 | zpte-lsp `codeAction` | 快速修复：补缺失闭合标签、删除多余闭合标签、给裸 `with` 补 `=` |
-| 新建模板 | `templates/basic.zpte` | 新建 `.zpte` 文件的基础骨架 |
+| 新建模板 | `templates/basic.zpte.htm` | 新建 `.zpte.htm` 文件的基础骨架 |
+
+模板后缀推荐：新增模板推荐 **`.zpte.htm`**（浏览器可直接以 HTML 预览 + 专属文件类型，新建模板骨架已默认采用）；纯 IDE 项目也可用 **`.zpte`**；普通 `.htm` 保留向后兼容，插件不主动接管。
 
 ## 安装
 

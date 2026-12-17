@@ -22,5 +22,5 @@ path = "languages/zpte.toml"
 [[contributes.fileTemplates]]
 id = "zpte-basic"
 name = "ZPTE Template"
-extension = "zpte"
-path = "templates/basic.zpte"
+extension = "zpte.htm"
+path = "templates/basic.zpte.htm"
