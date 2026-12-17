@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 — 2026-12-17
 
 - 新建模板骨架与文件模板默认后缀改为 `.zpte.htm`（`templates/basic.zpte.htm`），
   README 同步文件名并补充后缀推荐说明；`.zpte` 与 `.zpte.htm` 识别保持不变
