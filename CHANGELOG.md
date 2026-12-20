@@ -5,8 +5,10 @@
 - 新建模板骨架与文件模板默认后缀改为 `.zpte.htm`（`templates/basic.zpte.htm`），
   README 同步文件名并补充后缀推荐说明；`.zpte` 与 `.zpte.htm` 识别保持不变
 - README 对齐 zpte-language-server 0.7.1 的客户端感知语义图例：OpenIDEA 会话
-  使用 5 类兼容图例（`macro` / `property` / `function` / `parameter` /
-  `constant`），覆盖指令定界符/名称/关键字/变量/字符串与转义展示行
+  使用 4 类兼容图例（`property` / `function` / `parameter` / `constant`），
+  指令定界符/名称/闭合、is 测试、连接词、as/with 与数字映射为
+  `function` + `declaration` 修饰符取蓝色 `#56a8f5`（贴近 PhpStorm 关键字
+  青蓝色），覆盖变量/字符串/过滤器/属性名与转义展示行
 
 ## 0.1.1 — 2026-12-16
 
