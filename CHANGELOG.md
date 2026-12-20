@@ -4,6 +4,9 @@
 
 - 新建模板骨架与文件模板默认后缀改为 `.zpte.htm`（`templates/basic.zpte.htm`），
   README 同步文件名并补充后缀推荐说明；`.zpte` 与 `.zpte.htm` 识别保持不变
+- README 对齐 zpte-language-server 0.7.1 的客户端感知语义图例：OpenIDEA 会话
+  使用 5 类兼容图例（`macro` / `property` / `function` / `parameter` /
+  `constant`），覆盖指令定界符/名称/关键字/变量/字符串与转义展示行
 
 ## 0.1.1 — 2026-12-16
 

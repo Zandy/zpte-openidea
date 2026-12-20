@@ -16,7 +16,7 @@ in the OpenIDEA official language definition format.
 |---|---|---|
 | File recognition | `languages/zpte.toml` | `.zpte` / `.zpte.htm` (compound extension) |
 | Basic highlighting | `ui-mode = "HTML"` | Instant coloring of HTML tags/attributes/strings |
-| Directive/variable/keyword coloring | zpte-lsp `semanticTokens` | since server 0.7.1 the legend is 7 types (`macro` / `property` / `function` / `parameter` / `string` / `comment-literal` / `keyword`) — directive names/closing → `macro` (annotation color), outputs → `property`, filter names → `function`, attribute names → `parameter` — all covered by the frontend `TYPE_CLASS` table so the default theme colors them out of the box |
+| Directive/variable/keyword coloring | zpte-lsp `semanticTokens` | server 0.7.1 detects `clientInfo.name = OpenIDEA` and serves a 5-type compatibility legend (`macro` / `property` / `function` / `parameter` / `constant`) that fits this IDE's `TYPE_CLASS` table (which does not map `string`/`keyword`/`number`/`comment` and would drop them): directive delimiters/names/closing, `is not empty` tests, logical connectives, `as`/`with` and numbers → `macro` (annotation color); variables and output expressions → `property`; filter names → `function`; attribute names → `parameter`; quoted strings → `constant`; template comments stay HTML-comment gray. Directive arguments, output bodies and escaped display lines (`&lt;!--{if \$x ...}--&gt;`) are tokenized by role |
 | Diagnostics | zpte-lsp `publishDiagnostics` | Structural errors ZPTE1xx (ZPTE100–ZPTE107 / ZPTE110), line numbers + suggestions |
 | Completion / hover / go-to-definition | zpte-lsp | Directives / filters / is tests / include paths |
 | Outline / folding | zpte-lsp | Block directive hierarchy and ranges |
@@ -92,9 +92,11 @@ A data-driven plugin (`code: none`) loads no WASM; its only capability is the op
 
 - OpenIDEA's tree-sitter grammars are a built-in whitelist; plugins cannot register new tree-sitter
   grammars directly. This plugin falls back to HTML base mode + LSP semantic coloring.
-- In HTML mode `<!--{...}-->` is first colored as a comment; zpte-lsp's semanticTokens override the
-  directive/variable/keyword parts. If you don't see directive colors, make sure the language server
-  has started and semantic tokens are not disabled.
+- In HTML mode `<!--{...}-->` is first colored as a comment; zpte-lsp's semanticTokens override
+  the directive delimiters/name/keywords/variables/strings in both directive tags and output
+  expressions (including escaped display lines such as `&lt;!--{if \$x ...}--&gt;`). If you don't
+  see directive colors, make sure the language server has started and semantic tokens are not
+  disabled.
 - `formatting` only re-indents block directive lines by nesting depth; non-directive lines,
   literal/php/protected zones are left untouched. `codeAction` provides quick fixes for unclosed or
   extra closing block tags and bare `with` attributes; it is not a general-purpose refactoring
@@ -120,7 +122,7 @@ A data-driven plugin (`code: none`) loads no WASM; its only capability is the op
 |---|---|---|
 | 文件识别 | `languages/zpte.toml` | `.zpte` / `.zpte.htm`（复合扩展名） |
 | 基础高亮 | `ui-mode = "HTML"` | HTML 标签/属性/字符串即时着色 |
-| 指令/变量/关键字着色 | zpte-lsp `semanticTokens` | server 0.7.1 起图例 7 类（`macro` / `property` / `function` / `parameter` / `string` / `comment-literal` / `keyword`）——指令名/闭合 → `macro`（annotation 色）、输出体 → `property`、过滤器名 → `function`、属性名 → `parameter`，均在前端 `TYPE_CLASS` 表内，默认主题开箱即着色 |
+| 指令/变量/关键字着色 | zpte-lsp `semanticTokens` | server 0.7.1 检测 `clientInfo.name = OpenIDEA` 后下发 5 类兼容图例（`macro` / `property` / `function` / `parameter` / `constant`），适配本 IDE `TYPE_CLASS` 映射表（未收录 `string`/`keyword`/`number`/`comment`，会被静默丢弃）：指令定界符/指令名/闭合、`is not empty` 测试、逻辑连接词、`as`/`with` 与数字 → `macro`（annotation 色）；变量与输出表达式 → `property`；过滤器名 → `function`；属性名 → `parameter`；引号字符串 → `constant`；模板注释保持 HTML 注释灰。指令参数、输出体与转义展示行（`&lt;!--{if \$x ...}--&gt;`）均按角色分词 |
 | 诊断 | zpte-lsp `publishDiagnostics` | 结构错误 ZPTE1xx（ZPTE100–ZPTE107 / ZPTE110），行号 + 建议 |
 | 补全 / 悬停 / 跳转 | zpte-lsp | 指令 / 过滤器 / is 类型 / include 路径 |
 | 大纲 / 折叠 | zpte-lsp | 块指令层级与区间 |
@@ -195,8 +197,9 @@ openidea-plugin check  → ok（process:zpte-lsp 能力声明为 optional）
 - OpenIDEA 的 tree-sitter 语法是内置白名单，插件不能直接注册新的 tree-sitter
   语法；本插件用 HTML 基础模式 + LSP 语义着色兜底。
 - `<!--{...}-->` 在 HTML 模式下先按注释着色，zpte-lsp 的 semanticTokens 会覆盖
-  指令/变量/关键字部分；若看不到指令色，请确认语言服务已启动、semantic tokens
-  未被关闭。
+  指令标签与输出表达式（含 `&lt;!--{if \$x ...}--&gt;` 转义展示行）中的定界符/
+  指令名/关键字/变量/字符串；若看不到指令色，请确认语言服务已启动、
+  semantic tokens 未被关闭。
 - `formatting` 仅按块深度重排指令行缩进，非指令行、literal/php/保护区保持不动；
   `codeAction` 提供未闭合/多余闭合块标签与裸 `with` 属性的快速修复，不是通用重构
   引擎。
