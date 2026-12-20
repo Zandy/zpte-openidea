@@ -16,7 +16,7 @@ in the OpenIDEA official language definition format.
 |---|---|---|
 | File recognition | `languages/zpte.toml` | `.zpte` / `.zpte.htm` (compound extension) |
 | Basic highlighting | `ui-mode = "HTML"` | Instant coloring of HTML tags/attributes/strings |
-| Directive/variable/keyword coloring | zpte-lsp `semanticTokens` | `directive / output / filter / string / keyword` overlays |
+| Directive/variable/keyword coloring | zpte-lsp `semanticTokens` | since server 0.7.1 the legend is 7 types (`macro` / `property` / `function` / `parameter` / `string` / `comment-literal` / `keyword`) — directive names/closing → `macro` (annotation color), outputs → `property`, filter names → `function`, attribute names → `parameter` — all covered by the frontend `TYPE_CLASS` table so the default theme colors them out of the box |
 | Diagnostics | zpte-lsp `publishDiagnostics` | Structural errors ZPTE1xx (ZPTE100–ZPTE107 / ZPTE110), line numbers + suggestions |
 | Completion / hover / go-to-definition | zpte-lsp | Directives / filters / is tests / include paths |
 | Outline / folding | zpte-lsp | Block directive hierarchy and ranges |
@@ -120,7 +120,7 @@ A data-driven plugin (`code: none`) loads no WASM; its only capability is the op
 |---|---|---|
 | 文件识别 | `languages/zpte.toml` | `.zpte` / `.zpte.htm`（复合扩展名） |
 | 基础高亮 | `ui-mode = "HTML"` | HTML 标签/属性/字符串即时着色 |
-| 指令/变量/关键字着色 | zpte-lsp `semanticTokens` | `directive / output / filter / string / keyword` 叠加 |
+| 指令/变量/关键字着色 | zpte-lsp `semanticTokens` | server 0.7.1 起图例 7 类（`macro` / `property` / `function` / `parameter` / `string` / `comment-literal` / `keyword`）——指令名/闭合 → `macro`（annotation 色）、输出体 → `property`、过滤器名 → `function`、属性名 → `parameter`，均在前端 `TYPE_CLASS` 表内，默认主题开箱即着色 |
 | 诊断 | zpte-lsp `publishDiagnostics` | 结构错误 ZPTE1xx（ZPTE100–ZPTE107 / ZPTE110），行号 + 建议 |
 | 补全 / 悬停 / 跳转 | zpte-lsp | 指令 / 过滤器 / is 类型 / include 路径 |
 | 大纲 / 折叠 | zpte-lsp | 块指令层级与区间 |
